@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,6 +13,7 @@
             margin: 0 auto;
             max-width: 300px;
         }
+
         .filter-container {
             display: flex;
             max-width: 300px;
@@ -19,27 +21,26 @@
             gap: 10px;
             align-items: center;
         }
+
         #filter {
             flex: 1;
             min-width: 0;
             padding: 8px;
             box-sizing: border-box;
         }
-        #iFilter {
-            width: 80px;
-            padding: 8px;
-            box-sizing: border-box;
-        }
+
         #count {
             margin-bottom: 10px;
             color: #666;
         }
+
         #words-container {
             position: relative;
-            height: calc(100vh - 160px);
+            height: calc(100vh - 200px);
             overflow-y: auto;
             background: white;
         }
+
         .word-pair {
             max-width: 300px;
             margin: 0 auto;
@@ -48,38 +49,103 @@
             left: 0;
             right: 0;
         }
+
         .word-pair-content {
             padding: 10px;
+            position: relative;
         }
-        .w1-prefix { color: #009689; }
-        .w1-suffix { color: #E17100; }
-        .w2-prefix { color: #E17100; }
-        .w2-suffix { color: #155DFC; }
-        .loading { 
+
+        #minPrefix {
+            width: 80px;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .dist {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: #999;
+            font-size: 12px;
+        }
+
+        .w1-prefix {
+            color: #009689;
+        }
+
+        .w1-suffix {
+            color: #E17100;
+        }
+
+        .w2-prefix {
+            color: #E17100;
+        }
+
+        .w2-suffix {
+            color: #155DFC;
+        }
+
+        .loading {
             padding: 20px;
             margin: 0 auto;
             max-width: 300px;
         }
-        p { margin: 0; font-family: monospace; }
-        .title { margin: 0; }
-        body { padding: 0 10px; margin: 0; }
-        #loadAllBtn { cursor: pointer; }
-        .header-content { margin: 10px; }
-        .count-container { 
-            margin: 10px auto; 
-            max-width: 300px; 
+
+        p {
+            margin: 0;
+            font-family: monospace;
         }
-        .count-container > span { margin: 20px 0; }
+
+        .title {
+            margin: 0;
+        }
+
+        body {
+            padding: 0 10px;
+            margin: 0;
+        }
+
+        #query {
+            flex: 1;
+            min-width: 0;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .count-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-content {
+            margin: 10px;
+        }
+
+        .count-container {
+            margin: 10px auto;
+            max-width: 300px;
+        }
+
+        .count-container>span {
+            margin: 20px 0;
+        }
     </style>
     <script>
-        !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init fi Cr Or ci Tr Ir capture Mi calculateEventProperties Ar register register_once register_for_session unregister unregister_for_session Nr getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty jr Mr createPersonProfile Lr kr Ur opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Fr debug M Dr getPageViewId captureTraceFeedback captureTraceMetric Sr".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+        !function (t, e) {var o, n, p, r; e.__SV || (window.posthog && window.posthog.__loaded) || (window.posthog = e, e._i = [], e.init = function (i, s, a) {function g(t, e) {var o = e.split("."); 2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function () {t.push([e].concat(Array.prototype.slice.call(arguments, 0)))}} (p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r); var u = e; for (void 0 !== a ? u = e[a] = [] : a = "posthog", u.people = u.people || [], u.toString = function (t) {var e = "posthog"; return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e}, u.people.toString = function () {return u.toString(1) + ".people (stub)"}, o = "init fi Cr Or ci Tr Ir capture Mi calculateEventProperties Ar register register_once register_for_session unregister unregister_for_session Nr getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty jr Mr createPersonProfile Lr kr Ur opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Fr debug M Dr getPageViewId captureTraceFeedback captureTraceMetric Sr".split(" "), n = 0; n < o.length; n++)g(u, o[n]); e._i.push([i, s, a])}, e.__SV = 1)}(document, window.posthog || []);
         posthog.init('phc_hgnRo2d1zsZ98tiuQjtTd0kWfNxuAmIccUmN0QKQSY1', {
             api_host: 'https://us.i.posthog.com',
             defaults: '2025-05-24',
             person_profiles: 'always', // or 'always' to create profiles for anonymous users as well
         })
     </script>
+    <script>
+        // Turnstile (bot check) loads async; the module script awaits this promise.
+        window.turnstileLoaded = new Promise((resolve) => (window.onTurnstileLoad = resolve));
+    </script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer></script>
 </head>
+
 <body>
     <div class="header">
         <img height="60px" src="logo.svg" alt="Square Words" class="logo">
@@ -89,191 +155,268 @@
         </div>
     </div>
     <div class="filter-container">
-        <input type="text" id="filter" placeholder="regex filter" autocomplete="off">
-        <input type="number" id="iFilter" placeholder="prefix" autocomplete="off" min="2">
+        <input type="search" id="query" autocomplete="off">
+        <input type="number" id="minPrefix" placeholder="prefix" title="minimum prefix length" autocomplete="off"
+            min="2">
     </div>
     <div class="count-container">
         <span id="count"></span>
-        <button id="loadAllBtn">load all</button>
     </div>
+    <!-- Turnstile only shows a widget here if it needs the visitor to click -->
+    <div id="turnstile" class="count-container"></div>
     <div id="words-container">
         <div class="loading">Loading...</div>
     </div>
 
-    <script>
-        // Claude cooked this up
-        let allPairs = [];
-        let filteredPairs = [];
-        
-        // Virtual scrolling parameters
+    <script type="module">
+        import {pipeline} from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
+
+        // Must match the model and prefix used to embed the data (upload_tpuf.py).
+        const MODEL = "Xenova/bge-small-en-v1.5";
+        const QUERY_INSTRUCTION = "Represent this sentence for searching relevant passages: ";
+
         const ITEM_HEIGHT = 62; // Height of each word-pair element
         const BUFFER = 5; // Extra items to render above/below viewport
-        
-        async function loadWords() {
+        const LOAD_MORE_PX = 2000; // Fetch the next page when this close to the bottom
+
+        const $ = (id) => document.getElementById(id);
+        const container = $("words-container");
+        const wrapper = document.createElement("div");
+        wrapper.style.position = "relative";
+
+        let pairs = [];
+        let next = null; // turbopuffer page cursor from the last response; null = no more pages
+        let lastBody = null; // query of the current result list, reused for later pages
+        let total = null;
+        let tpufMs = null; // turbopuffer server time for the current search's first page
+        let semantic = false;
+        let loadingMore = false;
+        let requestSeq = 0;
+
+        // Start downloading the model (~33 MB, cached by the browser) on page load.
+        let modelReady = false;
+        const queryInput = $("query");
+        const PLACEHOLDER = '"exact" and semantic search';
+        queryInput.placeholder = "loading model...";
+        const extractorPromise = pipeline("feature-extraction", MODEL, {dtype: "q8"});
+        extractorPromise.then(
+            () => {modelReady = true; queryInput.placeholder = PLACEHOLDER;},
+            (error) => {console.error(error); queryInput.placeholder = " model failed to load";},
+        );
+
+        async function embed(text) {
+            const extractor = await extractorPromise;
+            const out = await extractor(QUERY_INSTRUCTION + text, {pooling: "cls", normalize: true});
+            return Array.from(out.data);
+        }
+
+        // Google-style query: each "quoted" part must appear in the pair exactly
+        // (kept as typed, spaces included, so "best " only matches a word ending
+        // in "best"); everything else is the meaning search. An unclosed quote
+        // runs to the end of the query.
+        function parseQuery(query) {
+            const terms = [];
+            const rest = query.replace(/"([^"]*)(?:"|$)/g, (_, term) => {
+                if (term.trim()) terms.push(term.toLowerCase());
+                return " ";
+            });
+            return {terms, text: rest.replace(/\s+/g, " ").trim()};
+        }
+
+        // --- Bot check: Turnstile token -> /session -> HttpOnly session cookie ---
+        // Cloudflare's always-pass test key locally; the real widget's key in production.
+        const TURNSTILE_SITE_KEY = ["localhost", "127.0.0.1"].includes(location.hostname)
+            ? "1x00000000000000000000AA"
+            : "0x4AAAAAAGssX95MpMbGXiSf";
+
+        let turnstileWidget = null;
+        let pendingToken = null;
+        async function turnstileToken() {
+            await window.turnstileLoaded;
+            return new Promise((resolve, reject) => {
+                pendingToken = {resolve, reject};
+                if (turnstileWidget === null) {
+                    turnstileWidget = turnstile.render("#turnstile", {
+                        sitekey: TURNSTILE_SITE_KEY,
+                        appearance: "interaction-only",
+                        callback: (token) => pendingToken.resolve(token),
+                        "error-callback": () => pendingToken.reject(new Error("bot check failed, try reloading")),
+                    });
+                } else {
+                    turnstile.reset(turnstileWidget);
+                }
+            });
+        }
+
+        async function post(path, body) {
+            const res = await fetch(path, {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(body),
+            });
+            const data = await res.json().catch(() => ({}));
+            return {res, data};
+        }
+
+        let sessionPromise = null;
+        function ensureSession(renew = false) {
+            if (renew || !sessionPromise) {
+                sessionPromise = (async () => {
+                    const {res, data} = await post("/session", {token: await turnstileToken()});
+                    if (!res.ok) throw new Error(data.error || res.statusText);
+                })();
+                sessionPromise.catch(() => (sessionPromise = null)); // retry on the next search
+            }
+            return sessionPromise;
+        }
+        ensureSession(); // start the bot check on page load, alongside the model download
+
+        async function fetchPage(body) {
+            await ensureSession();
+            let {res, data} = await post("/search", body);
+            if (res.status === 401) {
+                // Session cookie expired (1h): solve Turnstile again and retry once.
+                await ensureSession(true);
+                ({res, data} = await post("/search", body));
+            }
+            if (!res.ok) throw new Error(data.error || res.statusText);
+            return data;
+        }
+
+        function showMessage(text) {
+            const div = document.createElement("div");
+            div.className = "loading";
+            div.textContent = text;
+            container.replaceChildren(div);
+        }
+
+        async function runSearch() {
+            const seq = ++requestSeq;
+            const {terms, text} = parseQuery($("query").value);
+            const body = terms.length ? {terms} : {};
+            const minPrefix = parseInt($("minPrefix").value);
+            if (Number.isInteger(minPrefix)) body.min_i = minPrefix;
+            semantic = Boolean(text);
+
             try {
-                const response = await fetch('square_words.json');
-                const data = await response.json();
-                allPairs = data;
-                filteredPairs = allPairs;
-                renderVirtual();
+                if (semantic) {
+                    $("count").textContent = modelReady ? "Searching..." : "Loading model...";
+                    body.vector = await embed(text);
+                    if (seq !== requestSeq) return;
+                }
+                $("count").textContent = "Searching...";
+                const data = await fetchPage(body);
+                if (seq !== requestSeq) return;
+                pairs = data.rows;
+                next = data.next;
+                lastBody = body;
+                total = data.count ?? null;
+                tpufMs = data.tpuf_ms;
+                container.scrollTop = 0;
+                render();
             } catch (error) {
-                document.getElementById('words-container').innerHTML = 
-                    '<div class="loading">Error loading words: ' + error.message + '</div>';
+                if (seq !== requestSeq) return;
+                $("count").textContent = "";
+                showMessage("Error: " + error.message);
             }
         }
-        
-        async function loadAllWords() {
-            const btn = document.getElementById('loadAllBtn');
-            btn.disabled = true;
-            btn.textContent = 'loading...';
-            
+
+        async function loadMore() {
+            if (next == null || loadingMore) return;
+            loadingMore = true;
+            const seq = requestSeq;
             try {
-                const response = await fetch('square_words.json.gz');
-                const arrayBuffer = await response.arrayBuffer();
-                
-                // Decompress gzip data
-                const decompressedStream = new DecompressionStream('gzip');
-                const blob = new Blob([arrayBuffer]);
-                const stream = blob.stream().pipeThrough(decompressedStream);
-                const decompressedBlob = await new Response(stream).blob();
-                const text = await decompressedBlob.text();
-                
-                const data = JSON.parse(text);
-                allPairs = data;
-                filteredPairs = allPairs;
-                renderVirtual();
-                
-                btn.style.display = 'none';
+                const data = await fetchPage({...lastBody, cursor: next});
+                if (seq !== requestSeq) return;
+                pairs = pairs.concat(data.rows);
+                next = data.next;
+                render();
             } catch (error) {
-                document.getElementById('words-container').innerHTML = 
-                    '<div class="loading">Error loading words: ' + error.message + '</div>';
-                btn.disabled = false;
-                btn.textContent = 'load all';
+                console.error(error);
+            } finally {
+                loadingMore = false;
             }
         }
-        
-        function renderVirtual() {
-            const container = document.getElementById('words-container');
-            const count = document.getElementById('count');
-            const pairs = filteredPairs;
-            
-            count.textContent = `Showing ${pairs.length.toLocaleString()} square words`;
-            
+
+        function render() {
+            // Meaning search returns one page (the nearest pairs) and no total count.
+            const n = semantic || total == null
+                ? `${pairs.length.toLocaleString()}${next != null ? "+" : ""}`
+                : total.toLocaleString();
+            $("count").textContent = `${n} square words puffed in ${tpufMs}ms`;
+
             if (pairs.length === 0) {
-                container.innerHTML = '<div class="loading">No matches found</div>';
+                showMessage("No matches found");
                 return;
             }
-            
-            // Set container height to accommodate all items
-            const totalHeight = pairs.length * ITEM_HEIGHT;
-            container.innerHTML = `<div style="height: ${totalHeight}px; position: relative;"></div>`;
-            const wrapper = container.firstChild;
-            
-            // Scroll handler for virtual scrolling
-            let ticking = false;
-            container.addEventListener('scroll', () => {
-                if (!ticking) {
-                    window.requestAnimationFrame(() => {
-                        updateVisibleItems(wrapper, pairs);
-                        ticking = false;
-                    });
-                    ticking = true;
-                }
-            });
-            
-            // Initial render
-            updateVisibleItems(wrapper, pairs);
+
+            wrapper.style.height = `${pairs.length * ITEM_HEIGHT}px`;
+            if (wrapper.parentNode !== container) container.replaceChildren(wrapper);
+            updateVisibleItems();
         }
-        
-        function updateVisibleItems(wrapper, pairs) {
-            const container = document.getElementById('words-container');
+
+        function line(word, splitIdx, prefixClass, suffixClass) {
+            const p = document.createElement("p");
+            const pre = document.createElement("span");
+            pre.className = prefixClass;
+            pre.textContent = word.substring(0, splitIdx);
+            const suf = document.createElement("span");
+            suf.className = suffixClass;
+            suf.textContent = word.substring(splitIdx);
+            p.append(pre, suf);
+            return p;
+        }
+
+        function updateVisibleItems() {
             const scrollTop = container.scrollTop;
             const containerHeight = container.clientHeight;
-            
-            // Calculate visible range
+
             const startIndex = Math.max(0, Math.floor(scrollTop / ITEM_HEIGHT) - BUFFER);
-            const endIndex = Math.min(
-                pairs.length,
-                Math.ceil((scrollTop + containerHeight) / ITEM_HEIGHT) + BUFFER
-            );
-            
-            // Create fragment with visible items
+            const endIndex = Math.min(pairs.length, Math.ceil((scrollTop + containerHeight) / ITEM_HEIGHT) + BUFFER);
+
             const fragment = document.createDocumentFragment();
-            
             for (let i = startIndex; i < endIndex; i++) {
-                const [w1, w2, splitIdx] = pairs[i];
-                const prefix1 = w1.substring(0, splitIdx);
-                const suffix1 = w1.substring(splitIdx);
-                const prefix2 = w2.substring(0, splitIdx);
-                const suffix2 = w2.substring(splitIdx);
-                
-                const div = document.createElement('div');
-                div.className = 'word-pair';
+                const {w1, w2, i: splitIdx, dist} = pairs[i];
+                const div = document.createElement("div");
+                div.className = "word-pair";
                 div.style.top = `${i * ITEM_HEIGHT}px`;
-                div.innerHTML = `
-                    <div class="word-pair-content">
-                        <p><span class="w1-prefix">${prefix1}</span><span class="w1-suffix">${suffix1}</span></p>
-                        <p><span class="w2-prefix">${prefix2}</span><span class="w2-suffix">${suffix2}</span></p>
-                    </div>
-                `;
+                const content = document.createElement("div");
+                content.className = "word-pair-content";
+                content.append(
+                    line(w1, splitIdx, "w1-prefix", "w1-suffix"),
+                    line(w2, splitIdx, "w2-prefix", "w2-suffix"),
+                );
+                if (dist != null) {
+                    const d = document.createElement("p");
+                    d.className = "dist";
+                    d.title = "cosine distance to your search (lower is closer)";
+                    d.textContent = dist.toFixed(4);
+                    content.appendChild(d);
+                }
+                div.appendChild(content);
                 fragment.appendChild(div);
             }
-            
-            // Replace all children at once
-            wrapper.textContent = '';
-            wrapper.appendChild(fragment);
+            wrapper.replaceChildren(fragment);
+
+            if (scrollTop + containerHeight > pairs.length * ITEM_HEIGHT - LOAD_MORE_PX) loadMore();
         }
-        
-        function filterWords(searchTerm, iValue) {
-            const term = searchTerm.toLowerCase();
-            const i = iValue ? parseInt(iValue) : null;
-            
-            let regex = null;
-            if (term) {
-                try {
-                    regex = new RegExp(term, 'i');
-                } catch (e) {
-                    // Invalid regex, fall back to literal string matching
-                    regex = null;
-                }
-            }
-            
-            filteredPairs = allPairs.filter(([w1, w2, splitIdx]) => {
-                let matchesTerm = true;
-                if (regex) {
-                    matchesTerm = regex.test(w1) || regex.test(w2);
-                } else if (term) {
-                    matchesTerm = w1.includes(term) || w2.includes(term);
-                }
-                const matchesI = i === null || splitIdx === i;
-                return matchesTerm && matchesI;
+
+        let ticking = false;
+        container.addEventListener("scroll", () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+                if (wrapper.parentNode === container) updateVisibleItems();
+                ticking = false;
             });
-            
-            renderVirtual();
-        }
-        
-        document.getElementById('filter').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                const iValue = document.getElementById('iFilter').value;
-                filterWords(e.target.value, iValue);
-            }
         });
 
-        document.getElementById('filter').addEventListener('input', (e) => {
-            if (e.target.value === '') {
-                const iValue = document.getElementById('iFilter').value;
-                filterWords(e.target.value, iValue);
-            }
-        });
-        
-        document.getElementById('iFilter').addEventListener('input', (e) => {
-            const searchTerm = document.getElementById('filter').value;
-            filterWords(searchTerm, e.target.value);
-        });
-        
-        document.getElementById('loadAllBtn').addEventListener('click', loadAllWords);
-        
-        loadWords();
+        queryInput.addEventListener("keydown", (e) => {if (e.key === "Enter") runSearch();});
+        queryInput.addEventListener("input", (e) => {if (e.target.value === "") runSearch();});
+        $("minPrefix").addEventListener("input", runSearch);
+
+        runSearch();
     </script>
 </body>
+
 </html>
